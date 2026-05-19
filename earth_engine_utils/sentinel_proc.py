@@ -45,10 +45,10 @@ def svvi_calc(img):
     return vis_std.subtract(nir_swir_std).rename('SVVI')
 
 def ndwi_calc(img):
-    return img.normalizedDifference(['SWIR_1', 'RE_4']).rename('NDWI')
+    return img.normalizedDifference(['RE_4','SWIR_1']).rename('NDWI')
 
 def nbr_calc(img):
-    return img.normalizedDifference(['SWIR_2', 'RE_4']).rename('NBR')
+    return img.normalizedDifference(['RE_4','SWIR_2']).rename('NBR')
 
 def neighbor_sd_calc(img):
     kernel = ee.Kernel.square(1)
@@ -87,9 +87,9 @@ def get_dnbr(start_pre,end_pre,start_post,end_post,region):
     image_pre = get_s2_collection(start_pre, end_pre, region, False).median()
     image_post = get_s2_collection(start_post, end_post, region, False).median()
 
-    nbr_pre = image_pre.normalizedDifference(['SWIR_2', 'RE_4'])
-    nbr_post = image_post.normalizedDifference(['SWIR_2', 'RE_4'])
-    return nbr_post.subtract(nbr_pre).multiply(10000).toInt16()
+    nbr_pre = image_pre.normalizedDifference(['RE_4','SWIR_2'])
+    nbr_post = image_post.normalizedDifference(['RE_4', 'SWIR_2'])
+    return nbr_pre.subtract(nbr_post).multiply(10000).toInt16()
 
 def get_s2pheno_im(year, region):
     # Create date range strings for the specified year
