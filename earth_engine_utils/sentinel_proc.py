@@ -35,8 +35,8 @@ def evi_calc(img):
     return num.divide(den).rename('EVI')
 
 def savi_calc(img):
-    num = img.select('NIR').subtract(img.select('RED'))
-    den = img.select('NIR').add(img.select('RED')).add(0.5).multiply(1.5)
+    num = img.select('NIR').subtract(img.select('RED')).multiply(1.5)
+    den = img.select('NIR').add(img.select('RED')).add(0.5)
     return num.divide(den).rename('SAVI')
 
 def svvi_calc(img):
